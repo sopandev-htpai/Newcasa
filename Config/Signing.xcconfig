@@ -1,0 +1,15 @@
+// Code-signing settings for the Newcasa target.
+//
+// The defaults below build an ad-hoc-signed app that runs on your own Mac, so
+// you need no Apple Developer account to build and run Newcasa.
+//
+// To sign with your own team (for example to archive for TestFlight), copy
+// Local.xcconfig.example to Local.xcconfig in this folder and fill it in.
+// Local.xcconfig is git-ignored, so your team ID stays out of the repo.
+
+PRODUCT_BUNDLE_IDENTIFIER = com.hypertechpreneurs.newcasa
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

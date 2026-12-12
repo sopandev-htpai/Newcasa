@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check generated project is up to date
+        run: |
+          python3 generate_project.py
+          git diff --exit-code -- Newcasa.xcodeproj/project.pbxproj || {
+            echo "::error::project.pbxproj is out of date. Run 'python3 generate_project.py' and commit the result."
+            exit 1
+          }
+
+      - name: Build
+        run: |
+          xcodebuild -project Newcasa.xcodeproj -scheme Newcasa \
+            -configuration Release -destination 'generic/platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO build
